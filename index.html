@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One More Tilt — 10,000m Physics Balance Arcade for iOS</title>
+  <meta name="description" content="Swipe to tilt the bar, dodge shifting and blinking holes, and climb 10,000 meters across 7 handcrafted worlds to reach space in One More Tilt for iOS.">
+  <meta property="og:title" content="One More Tilt — Climb 10,000 m to Space">
+  <meta property="og:description" content="One bar. One ball. Seven handcrafted worlds. A tactile single-finger balance arcade game for iOS.">
+  <meta property="og:image" content="media/key-art.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="icon.png" alt="One More Tilt icon" width="40" height="40">
+        <span>One More Tilt</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html" class="active">Home</a>
+        <a href="#play-demo">Try the Bar</a>
+        <a href="#worlds">7 Worlds</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="hero-stars" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow">★ Tactile Physics Arcade for iOS</span>
+        <img class="hero-logo" src="media/logo.png" alt="One More Tilt" width="370" height="190">
+        <h1 class="hero-title">One bar. One ball. 10,000 meters to the stars.</h1>
+        <p class="hero-sub">
+          Swipe left or right anywhere on screen to lift each end of the bar, keep your momentum under control,
+          weave past treacherous holes, and guide the ball from the glowing Core all the way into Space.
+        </p>
+
+        <div class="hero-pills">
+          <span>Free on iOS 15+</span>
+          <span>100% Offline Playable</span>
+          <span>7 Handcrafted Worlds</span>
+          <span>No Account Required</span>
+        </div>
+
+        <div class="actions">
+          <div class="store-pill" aria-label="Coming soon on the App Store">
+            <svg width="22" height="26" viewBox="0 0 22 26" fill="currentColor" aria-hidden="true">
+              <path d="M18.3 13.8c0-3 2.5-4.5 2.6-4.6-1.4-2.1-3.7-2.4-4.5-2.4-1.9-.2-3.7 1.1-4.7 1.1-1 0-2.5-1.1-4.1-1.1-2.1 0-4 1.2-5.1 3.1-2.2 3.8-.6 9.4 1.5 12.5 1 1.5 2.3 3.2 3.9 3.1 1.6-.1 2.2-1 4.1-1 1.9 0 2.4 1 4.1 1 1.7 0 2.8-1.5 3.8-3 1.2-1.8 1.7-3.5 1.7-3.6-.1-.1-3.3-1.3-3.3-5.1zM15.2 4.7c.9-1.1 1.5-2.5 1.3-4-1.3.1-2.8.8-3.7 1.9-.8.9-1.5 2.4-1.3 3.9 1.4.1 2.9-.7 3.7-1.8z"/>
+            </svg>
+            <div>
+              <small>Coming soon on the</small>
+              <strong>App Store</strong>
+            </div>
+          </div>
+          <a class="btn btn-gold" href="#play-demo">Try the Tilt Bar ↓</a>
+          <a class="btn btn-ghost" href="support.html">Support &amp; FAQ</a>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-label="Game artwork and screenshots preview">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="phone-frame phone-side phone-left">
+          <img src="media/screen-home.jpg" alt="One More Tilt home screen" width="184" height="398">
+        </div>
+        <div class="phone-frame phone-main">
+          <img src="media/key-art.jpg" alt="One More Tilt key art" width="246" height="532">
+        </div>
+        <div class="phone-frame phone-side phone-right">
+          <img src="media/screen-climb.jpg" alt="One More Tilt gameplay in Bedrock" width="184" height="398">
+        </div>
+        <div class="altitude-tag">0 m Core → 10,000 m Space</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Mini Tilt Bar -->
+  <div class="demo-band" id="play-demo">
+    <section class="section">
+      <div class="section-header center">
+        <span class="badge">Interactive Preview</span>
+        <h2 class="section-title">Feel the Tilt Right Here</h2>
+        <p class="section-lead">
+          Swipe left to raise the mint end, swipe right to raise the coral end — steer the ball into the glowing gold hole.
+        </p>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-stage-wrap">
+          <div class="demo-hud">
+            <span id="demo-stage">Stage 1 / 3 · First Tilt</span>
+            <span id="demo-status" class="demo-status">Drag left or right to climb</span>
+          </div>
+          <canvas id="tilt-canvas" width="400" height="430" aria-label="Playable One More Tilt mini demo"></canvas>
+        </div>
+
+        <div>
+          <span class="badge">How It Feels</span>
+          <h3 style="margin: 0 0 10px; font-size: 1.55rem;">Simple Gesture. Razor-Thin Balance.</h3>
+          <p style="margin: 0; color: var(--ink-soft);">
+            Inspired by classic mechanical tilt-bar arcade cabinets, <strong>One More Tilt</strong> puts both ends of a suspended bar under a single thumb.
+            A tiny flick sends the ball rolling; a counter-swipe brakes it right on the rim of danger.
+          </p>
+
+          <ul class="demo-tips">
+            <li>
+              <span class="tip-dot tip-mint"></span>
+              <span><strong>Swipe Left</strong> lifts the left knob and sends the ball rolling right.</span>
+            </li>
+            <li>
+              <span class="tip-dot tip-coral"></span>
+              <span><strong>Swipe Right</strong> lifts the right knob and brakes or rolls the ball left.</span>
+            </li>
+            <li>
+              <span class="tip-dot tip-gold"></span>
+              <span><strong>Aim for Gold</strong> — roll into the golden finish hole while dodging dark traps and side gaps.</span>
+            </li>
+          </ul>
+
+          <div class="demo-controls">
+            <button type="button" class="demo-btn" id="demo-left">← Lift Left</button>
+            <button type="button" class="demo-btn" id="demo-right">Lift Right →</button>
+            <button type="button" class="demo-btn accent" id="demo-reset">Reset Ball</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Real In-Game Screens -->
+  <section class="section" id="screens">
+    <div class="section-header">
+      <span class="badge">In-Game Capture</span>
+      <h2 class="section-title">Inside the Climb</h2>
+      <p class="section-lead">
+        Clean storybook visuals with zero clutter — every screen keeps your eyes on the bar, the ball, and the path ahead.
+      </p>
+    </div>
+
+    <div class="screens-grid">
+      <article class="screen-card">
+        <div class="screen-shot">
+          <img src="media/screen-home.jpg" alt="One More Tilt title screen" loading="lazy">
+        </div>
+        <h3>Instant Start</h3>
+        <p>Swipe anywhere on the home screen to launch straight into the climb—no menus in your way.</p>
+      </article>
+
+      <article class="screen-card">
+        <div class="screen-shot">
+          <img src="media/screen-dodge.jpg" alt="Interactive onboarding tutorial" loading="lazy">
+        </div>
+        <h3>Playable Onboarding</h3>
+        <p>A 30-second interactive guide teaches tilting, braking, and dodging before the full tower begins.</p>
+      </article>
+
+      <article class="screen-card">
+        <div class="screen-shot">
+          <img src="media/screen-climb.jpg" alt="Climbing through Bedrock at 1,620 meters" loading="lazy">
+        </div>
+        <h3>Steady Under Pressure</h3>
+        <p>Read upcoming hole formations with 60%+ look-ahead camera space and collect extra hearts on the way.</p>
+      </article>
+
+      <article class="screen-card">
+        <div class="screen-shot">
+          <img src="media/screen-win.jpg" alt="First win at 10,000 meters in Space" loading="lazy">
+        </div>
+        <h3>Conquer 10,000 m</h3>
+        <p>Drop into the golden orbit hole to earn your finish time, unlock a summit note, and chase a faster run.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7 Handcrafted Worlds -->
+  <div class="worlds-band" id="worlds">
+    <section class="section">
+      <div class="section-header">
+        <span class="badge">7 Seamless Realms</span>
+        <h2 class="section-title">From the Core to Deep Space</h2>
+        <p class="section-lead">
+          Every 1,500 meters shifts the sky, parallax scenery, and trap rhythm smoothly in real time—no loading screens between zones.
+        </p>
+      </div>
+
+      <div class="worlds-grid">
+        <article class="world-card">
+          <img src="media/world-core.jpg" alt="Core realm at 0 meters" loading="lazy">
+          <div class="world-overlay">
+            <span class="world-alt">0 m</span>
+            <div class="world-meta">
+              <h3>Core</h3>
+              <p>Magma walls &amp; first steps</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card">
+          <img src="media/world-bedrock.jpg" alt="Bedrock realm at 1,500 meters" loading="lazy">
+          <div class="world-overlay">
+            <span class="world-alt">1,500 m</span>
+            <div class="world-meta">
+              <h3>Bedrock</h3>
+              <p>Roots, moss &amp; tighter lanes</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card">
+          <img src="media/world-forest.jpg" alt="Forest realm at 3,000 meters" loading="lazy">
+          <div class="world-overlay">
+            <span class="world-alt">3,000 m</span>
+            <div class="world-meta">
+              <h3>Forest</h3>
+              <p>Sunbeams &amp; slalom rows</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card">
+          <img src="media/world-peaks.jpg" alt="Peaks realm at 4,500 meters" loading="lazy">
+          <div class="world-overlay">
+            <span class="world-alt">4,500 m</span>
+            <div class="world-meta">
+              <h3>Peaks</h3>
+              <p>Warm ridges &amp; moving holes</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card">
+          <img src="media/world-glacier.jpg" alt="Glacier realm at 6,000 meters" loading="lazy">
+          <div class="world-overlay">
+            <span class="world-alt">6,000 m</span>
+            <div class="world-meta">
+              <h3>Glacier</h3>
+              <p>Frosty cliffs &amp; dense walls</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card">
+          <img src="media/world-clouds.jpg" alt="Clouds realm at 7,500 meters" loading="lazy">
+          <div class="world-overlay">
+            <span class="world-alt">7,500 m</span>
+            <div class="world-meta">
+              <h3>Clouds</h3>
+              <p>Pink dusk &amp; blinking traps</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="world-card">
+          <img src="media/world-space.jpg" alt="Space realm at 9,000 to 10,000 meters" loading="lazy">
+          <div class="world-overlay">
+            <span class="world-alt">9,000 m</span>
+            <div class="world-meta">
+              <h3>Space</h3>
+              <p>Orbit &amp; golden 10k goal</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="milestones">
+        <div class="milestone">
+          <strong>5,000 m · Moving Holes Awaken</strong>
+          <span>Marked by dashed side tracks, traps begin patrolling horizontally across your route.</span>
+        </div>
+        <div class="milestone">
+          <strong>7,000 m · Blinking Holes</strong>
+          <span>Holes cycle in and out with clear rim arcs so you can time daring runs right across them.</span>
+        </div>
+        <div class="milestone">
+          <strong>10,000 m · The Golden Summit Hole</strong>
+          <span>Break into orbit above Earth's horizon and roll into the glowing golden goal to finish.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mechanics & Craft -->
+  <section class="section">
+    <div class="section-header">
+      <span class="badge">Built for Replayability</span>
+      <h2 class="section-title">Designed for "Just One More Run"</h2>
+      <p class="section-lead">
+        Tuned frame-by-frame for crisp touch response, fair patterns, and stress-free accessibility.
+      </p>
+    </div>
+
+    <div class="craft-grid">
+      <article class="craft-card">
+        <div class="craft-icon coral" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#291e33" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="16" x2="21" y2="10"/>
+            <circle cx="12" cy="8.5" r="3.5" fill="#fa5567"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Authentic Bar Physics</h3>
+          <p>Real gravity, rolling friction, side-gap risk, and gentle hole pull make every millimeter of tilt feel tangible and predictable.</p>
+        </div>
+      </article>
+
+      <article class="craft-card">
+        <div class="craft-icon gold" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#291e33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5"/>
+            <polyline points="6 11 12 5 18 11"/>
+            <line x1="5" y1="19" x2="19" y2="19"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Paced Rhythm &amp; Guaranteed Safe Lanes</h3>
+          <p>Trap rows flow in deliberate breath, flow, and rush blocks—with a guaranteed passable corridor on every single row.</p>
+        </div>
+      </article>
+
+      <article class="craft-card">
+        <div class="craft-icon mint" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#291e33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="3"/>
+            <line x1="4" y1="15" x2="20" y2="15"/>
+            <circle cx="12" cy="9" r="2.2" fill="#4cd7e5"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Smart Look-Ahead Camera</h3>
+          <p>A three-zone follow camera keeps the upper 60%+ of your screen open so you can read 2–3 rows ahead even while sprinting.</p>
+        </div>
+      </article>
+
+      <article class="craft-card">
+        <div class="craft-icon plum" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#291e33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" fill="#fa5567"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Respectful, Offline-First Design</h3>
+          <p>No forced pop-up ads, no sign-ups, full offline play, Reduce Motion toggle, and optional rewarded revives only when you choose.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Summit Banner -->
+  <div class="victory-wrap">
+    <section class="victory-banner">
+      <img src="media/victory.jpg" alt="Earth horizon from Space at 10,000 meters" loading="lazy">
+      <div class="victory-content">
+        <span class="badge">Ready to Climb?</span>
+        <h2>See You at 10,000 Meters</h2>
+        <p>
+          Have feedback, need player support, or want to review how privacy works in One More Tilt?
+          Everything you need is right here.
+        </p>
+        <div class="actions">
+          <a class="btn btn-gold" href="support.html">Player Support &amp; FAQ</a>
+          <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
+          <a class="btn btn-ghost" href="mailto:liqizhen1996@gmail.com">Email Developer</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="#play-demo">Try the Bar</a>
+      <a href="#worlds">7 Worlds</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:liqizhen1996@gmail.com">Contact</a>
+    </nav>
+    <div>&copy; 2026 Qizhen Li · One More Tilt for iOS</div>
+  </footer>
+
+  <script src="tilt-demo.js" defer></script>
+</body>
+</html>
